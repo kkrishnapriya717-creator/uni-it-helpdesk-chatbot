@@ -29,6 +29,13 @@ def test_out_of_scope_fallback():
     assert bot.respond("What will the weather be like in Vilnius tomorrow?").intent == "FALLBACK"
 
 
+def test_threshold_override():
+    q = "I need a paper copy of my thesis draft. Where can I get that done at the university?"
+    assert bot.respond(q).intent == "printing"                 # default threshold 0.22
+    assert bot.respond(q, threshold=0.5).intent == "FALLBACK"  # stricter threshold refuses
+    assert bot.suggestions(q)[0]["intent"] == "printing"
+
+
 def test_preprocessing():
     assert normalize("Can't connect to Wi-Fi!") == "can not connect to wifi"
     assert damerau_levenshtein("eduraom", "eduroam") == 1

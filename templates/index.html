@@ -5,62 +5,135 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>University IT Helpdesk - FAQ bot</title>
 <style>
-  :root { --bg:#f4f5f7; --card:#fff; --ink:#1d2330; --muted:#6b7280; --accent:#1f5eff; --bot:#eef2ff; }
+  :root { --bg:#f4f5f7; --card:#fff; --ink:#1d2330; --muted:#6b7280; --accent:#1f5eff; --bot:#eef2ff; --warn:#b45309; }
   * { box-sizing: border-box; }
   body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
-  main { max-width: 760px; margin: 32px auto; padding: 0 16px; }
+  main { max-width: 760px; margin: 28px auto; padding: 0 16px; }
+  header { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
   h1 { font-size: 22px; margin: 0 0 4px; }
-  p.sub { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
-  #log { background: var(--card); border-radius: 12px; padding: 16px; height: 60vh; overflow-y: auto;
+  a { color: var(--accent); }
+  p.sub { color: var(--muted); margin: 0 0 14px; font-size: 14px; }
+  #log { background: var(--card); border-radius: 12px; padding: 16px; height: 55vh; overflow-y: auto;
          box-shadow: 0 1px 3px rgba(0,0,0,.08); }
   .msg { margin: 10px 0; padding: 10px 14px; border-radius: 12px; max-width: 85%; line-height: 1.45; white-space: pre-wrap; }
   .user { background: var(--accent); color: #fff; margin-left: auto; }
   .bot { background: var(--bot); }
-  .meta { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .meta { font-size: 12px; color: var(--muted); margin-top: 6px; white-space: normal; }
+  .sugg { margin-top: 8px; white-space: normal; }
+  .sugg span { font-size: 13px; color: var(--ink); font-weight: 600; display:block; margin-bottom: 4px; }
+  .sugg button { display:block; margin: 4px 0; text-align:left; font-size: 13px; padding: 6px 10px;
+                 border-radius: 8px; border: 1px solid #c7d2fe; background:#fff; color: var(--ink); cursor:pointer; }
+  .sugg button:hover { background: #e0e7ff; }
   form { display: flex; gap: 8px; margin-top: 12px; }
-  input { flex: 1; padding: 12px; font-size: 15px; border: 1px solid #d1d5db; border-radius: 10px; }
-  button { padding: 0 18px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font-size: 15px; cursor: pointer; }
-  label { font-size: 13px; color: var(--muted); display:block; margin-top:8px; }
-  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  input[type=text] { flex: 1; padding: 12px; font-size: 15px; border: 1px solid #d1d5db; border-radius: 10px; }
+  button.send { padding: 0 18px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font-size: 15px; cursor: pointer; }
+  .controls { display:flex; flex-wrap:wrap; gap: 10px 24px; align-items:center; margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .controls label { display:flex; align-items:center; gap:8px; }
+  #thr { width: 180px; }
+  #thrv { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; min-width: 34px; }
+  #reset { font-size: 12px; border: 1px solid #d1d5db; background:#fff; border-radius: 6px; padding: 3px 8px; cursor:pointer; color: var(--ink); }
+  #note { color: var(--warn); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
   .chip { font-size:12px; padding:5px 10px; border-radius:999px; background:#e5e7eb; color:var(--ink); cursor:pointer; border:0; }
 </style>
 </head>
 <body>
 <main>
-  <h1>University IT Helpdesk bot</h1>
+  <header>
+    <h1>University IT Helpdesk bot</h1>
+    <a href="/faq" target="_blank">View all FAQ topics</a>
+  </header>
   <p class="sub">FAQ chatbot - Multinomial Naive Bayes intent classifier with a self-built spelling corrector.</p>
   <div id="log"><div class="msg bot">Hello! Ask me about passwords, Wi-Fi, MFA, VPN, e-mail, printing, software, Moodle and other IT services.</div></div>
   <form id="f">
-    <input id="q" autocomplete="off" placeholder="Type your question..." autofocus>
-    <button>Send</button>
+    <input type="text" id="q" autocomplete="off" placeholder="Type your question..." autofocus>
+    <button class="send">Send</button>
   </form>
-  <label><input type="checkbox" id="dbg" checked style="flex:none"> show intent and confidence</label>
+  <div class="controls">
+    <label><input type="checkbox" id="dbg" checked> show intent and confidence</label>
+    <label>Confidence threshold
+      <input type="range" id="thr" min="0" max="0.9" step="0.01" value="{{ default_threshold }}">
+      <span id="thrv"></span>
+      <button type="button" id="reset">reset to {{ default_threshold }}</button>
+    </label>
+    <span id="note"></span>
+  </div>
   <div class="chips">
     <button class="chip">How do I reset my university password?</button>
     <button class="chip">how to conect to eduraom wifi</button>
     <button class="chip">I bought a new phone. How do I move my sign-in approvals to it?</button>
     <button class="chip">How can I print on campus?</button>
+    <button class="chip">I need a paper copy of my thesis draft. Where can I get that done at the university?</button>
     <button class="chip">What will the weather be like tomorrow?</button>
   </div>
 </main>
 <script>
+const DEFAULT_THR = {{ default_threshold }};
 const log = document.getElementById('log'), q = document.getElementById('q');
-function add(text, cls, meta) {
-  const d = document.createElement('div'); d.className = 'msg ' + cls; d.textContent = text;
-  if (meta) { const m = document.createElement('div'); m.className = 'meta'; m.textContent = meta; d.appendChild(m); }
-  log.appendChild(d); log.scrollTop = log.scrollHeight;
+const thr = document.getElementById('thr'), thrv = document.getElementById('thrv'), note = document.getElementById('note');
+
+function showThr() {
+  const v = parseFloat(thr.value);
+  thrv.textContent = v.toFixed(2);
+  note.textContent = Math.abs(v - DEFAULT_THR) < 1e-9 ? '' : '(not the trained value - benchmark used ' + DEFAULT_THR + ')';
 }
+thr.addEventListener('input', showThr);
+document.getElementById('reset').addEventListener('click', () => { thr.value = DEFAULT_THR; showThr(); });
+showThr();
+
+function bubble(cls) {
+  const d = document.createElement('div'); d.className = 'msg ' + cls; log.appendChild(d); return d;
+}
+function scroll() { log.scrollTop = log.scrollHeight; }
+
+function addUser(text) { bubble('user').textContent = text; scroll(); }
+
+function addBot(j) {
+  const d = bubble('bot');
+  d.appendChild(document.createTextNode(j.answer));
+  if (j.suggestions && j.suggestions.length) {
+    const s = document.createElement('div'); s.className = 'sugg';
+    const t = document.createElement('span');
+    t.textContent = j.intent === 'FALLBACK' ? 'Did you mean...?' : 'Or did you mean...?';
+    s.appendChild(t);
+    j.suggestions.forEach(x => {
+      const b = document.createElement('button');
+      b.textContent = x.question + (document.getElementById('dbg').checked ? '  (' + x.p.toFixed(2) + ')' : '');
+      b.addEventListener('click', () => pick(x));
+      s.appendChild(b);
+    });
+    d.appendChild(s);
+  }
+  if (document.getElementById('dbg').checked) {
+    const m = document.createElement('div'); m.className = 'meta';
+    m.textContent = `intent: ${j.intent} · p=${j.confidence.toFixed(2)} · threshold ${j.threshold.toFixed(2)} · ` +
+      `corrected: "${j.corrected}" · top-3: ` + j.top3.map(([t,p]) => `${t} ${p.toFixed(2)}`).join(', ');
+    d.appendChild(m);
+  }
+  scroll();
+}
+
 async function ask(text) {
-  add(text, 'user');
+  addUser(text);
   const r = await fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'},
-                                      body: JSON.stringify({message: text})});
-  const j = await r.json();
-  const meta = document.getElementById('dbg').checked
-    ? `intent: ${j.intent} · p=${j.confidence.toFixed(2)} · corrected: "${j.corrected}" · top-3: ` +
-      j.top3.map(([t,p]) => `${t} ${p.toFixed(2)}`).join(', ')
-    : null;
-  add(j.answer, 'bot', meta);
+                                      body: JSON.stringify({message: text, threshold: parseFloat(thr.value)})});
+  addBot(await r.json());
 }
+
+async function pick(s) {
+  addUser(s.question);
+  const r = await fetch('/api/answer', {method:'POST', headers:{'Content-Type':'application/json'},
+                                        body: JSON.stringify({intent: s.intent})});
+  const j = await r.json();
+  const d = bubble('bot'); d.textContent = j.answer;
+  if (document.getElementById('dbg').checked) {
+    const m = document.createElement('div'); m.className = 'meta';
+    m.textContent = `intent: ${j.intent} · chosen by the user from the suggestions`;
+    d.appendChild(m);
+  }
+  scroll();
+}
+
 document.getElementById('f').addEventListener('submit', e => {
   e.preventDefault(); const t = q.value.trim(); if (t) { q.value = ''; ask(t); }
 });

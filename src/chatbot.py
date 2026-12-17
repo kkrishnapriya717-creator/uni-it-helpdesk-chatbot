@@ -57,7 +57,8 @@ class FAQBot:
         order = np.argsort(proba)[::-1][:k]
         return [(self.classes[i], float(proba[i])) for i in order]
 
-    def respond(self, text: str) -> Reply:
+    def respond(self, text: str, threshold: float | None = None) -> Reply:
+        threshold = self.threshold if threshold is None else float(threshold)
         corrected = self.corrector.correct(text)
         if not corrected:
             return Reply("Please type a question.", "FALLBACK", 0.0, "-", corrected, "empty input")
@@ -79,7 +80,28 @@ class FAQBot:
         if top == "out_of_scope":
             return fallback("classified as out_of_scope")
         # 3) Not confident enough.
-        if p < self.threshold:
-            return fallback(f"confidence {p:.2f} < threshold {self.threshold:.2f}")
+        if p < threshold:
+            return fallback(f"confidence {p:.2f} < threshold {threshold:.2f}")
 
         return Reply(self.intents[top]["answer"], top, p, top, corrected, "answered")
+
+    NON_FAQ = {"out_of_scope", "greeting", "thanks", "goodbye"}
+
+    def suggestions(self, text: str, k: int = 3, min_p: float = 0.05):
+        """Most likely FAQ topics for a 'Did you mean...?' list."""
+        out = []
+        for tag, p in self.top_k(text, len(self.classes)):
+            if tag in self.NON_FAQ or p < min_p:
+                continue
+            out.append({"intent": tag, "question": self.intents[tag]["question"], "p": round(p, 3)})
+            if len(out) == k:
+                break
+        return out
+
+    def answer_for(self, intent: str) -> str | None:
+        item = self.intents.get(intent)
+        return None if item is None or intent in self.NON_FAQ else item["answer"]
+
+    def faq_list(self):
+        return [(tag, v["question"], v["answer"]) for tag, v in self.intents.items()
+                if tag not in self.NON_FAQ]

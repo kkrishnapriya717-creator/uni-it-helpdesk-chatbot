@@ -22,7 +22,7 @@ or the model is not confident.
 Requires Python 3.9+.
 
 ```bash
-git clone https://github.com/<your-username>/uni-it-helpdesk-chatbot.git
+git clone https://github.com/kkrishnapriya717-creator/uni-it-helpdesk-chatbot.git
 cd uni-it-helpdesk-chatbot
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
@@ -41,6 +41,19 @@ python chat.py --debug             # also shows intent, confidence and the spell
 python chat.py --demo              # runs 6 demo questions (5 answered + 1 out of scope)
 python app.py                      # web UI -> open http://127.0.0.1:5000
 ```
+
+> Windows PowerShell: if activation is blocked, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` first,
+> and use `python -m pip install -r requirements.txt` if `pip.exe` is blocked.
+
+### Web app features
+
+* **Confidence threshold slider** (default 0.22, the value tuned during training and used for the benchmark).
+  Raise it and the bot refuses more often; lower it and it guesses more. Out-of-scope questions and questions with
+  no IT words are still refused at any threshold.
+* **"Did you mean...?"** When the bot is unsure (confidence < 0.7) or refuses, it lists the most likely FAQ topics
+  as buttons. Clicking one shows that answer.
+* **Show intent and confidence**: displays the predicted intent, probability, spell-corrected text and top-3 intents.
+* **`/faq` page**: lists all 16 topics and answers in the knowledge base.
 
 Commands inside the console: `/debug` toggles details, `/quit` exits.
 
