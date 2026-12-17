@@ -1,0 +1,178 @@
+{
+  "clean_decision_acc": 0.9074074074074074,
+  "clean_top1_acc": 0.9074074074074074,
+  "noisy_decision_acc": 0.9074074074074074,
+  "noisy_top1_acc": 0.9074074074074074,
+  "noisy_decision_acc_no_corrector": 0.8888888888888888,
+  "noisy_top1_acc_no_corrector": 0.9074074074074074,
+  "clean_decision_acc_no_corrector": 0.8888888888888888,
+  "n_heldout": 54,
+  "threshold": 0.22,
+  "per_intent": {
+    "account_activation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3.0
+    },
+    "account_locked": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3.0
+    },
+    "email_setup": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.8,
+      "support": 3.0
+    },
+    "goodbye": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1.0
+    },
+    "greeting": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1.0
+    },
+    "helpdesk_contact": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.8,
+      "support": 3.0
+    },
+    "lab_computers": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3.0
+    },
+    "mfa_setup": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3.0
+    },
+    "moodle": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3.0
+    },
+    "office365": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3.0
+    },
+    "onedrive_storage": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3.0
+    },
+    "out_of_scope": {
+      "precision": 0.6,
+      "recall": 1.0,
+      "f1-score": 0.75,
+      "support": 3.0
+    },
+    "password_reset": {
+      "precision": 0.6,
+      "recall": 1.0,
+      "f1-score": 0.75,
+      "support": 3.0
+    },
+    "phishing": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.8,
+      "support": 3.0
+    },
+    "printing": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.8,
+      "support": 3.0
+    },
+    "service_status": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3.0
+    },
+    "software_licenses": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3.0
+    },
+    "thanks": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1.0
+    },
+    "vpn": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.8,
+      "support": 3.0
+    },
+    "wifi_eduroam": {
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1-score": 0.8571428571428571,
+      "support": 3.0
+    },
+    "accuracy": 0.9074074074074074,
+    "macro avg": {
+      "precision": 0.9475,
+      "recall": 0.9166666666666666,
+      "f1-score": 0.9178571428571429,
+      "support": 54.0
+    },
+    "weighted avg": {
+      "precision": 0.9416666666666667,
+      "recall": 0.9074074074074074,
+      "f1-score": 0.9087301587301587,
+      "support": 54.0
+    }
+  },
+  "errors_clean": [
+    {
+      "text": "I can't reach the intranet from my apartment",
+      "gold": "vpn",
+      "decision": "wifi_eduroam",
+      "conf": 0.286
+    },
+    {
+      "text": "how much is a colour page",
+      "gold": "printing",
+      "decision": "FALLBACK",
+      "conf": 0.36
+    },
+    {
+      "text": "outlook keeps asking for my password",
+      "gold": "email_setup",
+      "decision": "password_reset",
+      "conf": 0.48
+    },
+    {
+      "text": "I received an email asking me to verify my password",
+      "gold": "phishing",
+      "decision": "password_reset",
+      "conf": 0.803
+    },
+    {
+      "text": "I want to speak to a technician",
+      "gold": "helpdesk_contact",
+      "decision": "FALLBACK",
+      "conf": 0.248
+    }
+  ]
+}

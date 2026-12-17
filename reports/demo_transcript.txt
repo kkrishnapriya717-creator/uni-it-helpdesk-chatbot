@@ -1,0 +1,44 @@
+You: How do I reset my university password?
+Bot: You can reset your university password yourself at https://id.uni.example/reset. Enter your username
+     (e.g. ab12345), confirm with the recovery e-mail or phone number you registered, and choose a
+     new password of at least 12 characters. If you no longer have access to your recovery contact,
+     visit the IT Helpdesk (Room 101, Main Building) with your student or staff ID card.
+     [intent=password_reset  top=password_reset  p=1.00  corrected='how do i reset my university password'  reason=answered]
+
+You: how to conect to eduraom wifi
+Bot: On campus, connect to the eduroam network. Username: your full university e-mail address (e.g.
+     ab12345@stud.uni.example); password: your university account password. The easiest setup is the
+     configuration profile from https://cat.eduroam.org (choose 'Example University'). Visitors
+     without eduroam can use the 'UNI-Guest' network after registering with a phone number.
+     [intent=wifi_eduroam  top=wifi_eduroam  p=1.00  corrected='how to connect to eduroam wifi'  reason=answered]
+
+You: I bought a new phone. How do I move my sign-in approvals to it?
+Bot: Multi-factor authentication (MFA) is mandatory for all university accounts. Install the Microsoft
+     Authenticator app, sign in at https://id.uni.example/security, choose 'Add sign-in method' ->
+     'Authenticator app' and scan the QR code. When you get a new phone, add it there before
+     removing the old one. If you lost your phone, contact the IT Helpdesk to reset MFA (ID
+     required).
+     [intent=mfa_setup  top=mfa_setup  p=0.98  corrected='i bought a new phone how do i move my signin approvals to it'  reason=answered]
+
+You: I'm at home and the library journal databases won't open. What do I need?
+Bot: Use the university VPN to reach internal systems and library databases from off campus. Install
+     FortiClient VPN (download it from https://software.uni.example), add a connection with server
+     vpn.uni.example, and sign in with your university username, password and MFA. The VPN is free
+     for all students and staff.
+     [intent=vpn  top=vpn  p=0.54  corrected='i am at home and the library journal databases will not open what do i need'  reason=answered]
+
+You: How can I print on campus?
+Bot: Campus printers use follow-me printing: send your job to the 'UNI-Print' queue, then release it at
+     any campus printer by tapping your student card. Top up print credit at
+     https://print.uni.example (minimum 2 EUR). Prices: A4 black-and-white 0.05 EUR per page, A4
+     colour 0.20 EUR per page.
+     [intent=printing  top=printing  p=0.98  corrected='how can i print on campus'  reason=answered]
+
+You: What will the weather be like in Vilnius tomorrow?
+Bot: Sorry, I don't have information about that in the IT Helpdesk FAQ. I can help with passwords,
+     account lock-outs, Wi-Fi (eduroam), MFA, VPN, e-mail, Microsoft 365, licensed software,
+     OneDrive, Moodle, account activation, computer labs, phishing, service status and printing. For
+     anything else, please contact the IT Helpdesk (helpdesk@uni.example, +370 5 000 0000, Mon-Fri
+     08:00-17:00) or the relevant university office.
+     [intent=FALLBACK  top=out_of_scope  p=0.95  corrected='what will the weather be like in vilnius tomorrow'  reason=no known domain words]
+

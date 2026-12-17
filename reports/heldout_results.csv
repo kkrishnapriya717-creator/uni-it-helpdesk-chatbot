@@ -1,0 +1,109 @@
+variant,text,gold_intent,decision,top_intent,confidence,corrected_text,correct
+clean,I want to pick a different password for my uni account,password_reset,password_reset,password_reset,0.992,i want to pick a different password for my university account,1
+clean,the password I use doesn't work anymore and I need to make a fresh one,password_reset,password_reset,password_reset,0.991,the password i use does not work anymore and i need to make a fresh one,1
+clean,where is the self-service page for passwords,password_reset,password_reset,password_reset,0.984,where is the self service page for password,1
+clean,it won't let me sign in because I tried too often,account_locked,account_locked,account_locked,0.377,it will not let me signin because i tries too often,1
+clean,my login got frozen after several attempts,account_locked,account_locked,account_locked,0.900,my login got broken after several attempts,1
+clean,how long does a lockout last,account_locked,account_locked,account_locked,0.801,how long does a lockout lost,1
+clean,my phone won't join the campus wireless,wifi_eduroam,wifi_eduroam,wifi_eduroam,0.996,my phone will not join the campus wireless,1
+clean,what do I type as username for eduroam,wifi_eduroam,wifi_eduroam,wifi_eduroam,0.987,what do i typed as username for eduroam,1
+clean,how do visitors get online here,wifi_eduroam,wifi_eduroam,wifi_eduroam,0.450,how do visitors get online here,1
+clean,the sign-in keeps asking me to approve a notification,mfa_setup,mfa_setup,mfa_setup,0.995,the signin keeps asking me to approve a notification,1
+clean,how do I register the authenticator on my new mobile,mfa_setup,mfa_setup,mfa_setup,0.997,how do i register the authenticator on my new mobile,1
+clean,I need to turn on two-factor for my account,mfa_setup,mfa_setup,mfa_setup,0.554,i need to turn on two factor for my account,1
+clean,I can't reach the intranet from my apartment,vpn,wifi_eduroam,wifi_eduroam,0.286,i can not reach the internet from my department,0
+clean,what address do I put into forticlient,vpn,vpn,vpn,0.953,what address do i put into forticlient,1
+clean,off campus access to internal servers,vpn,vpn,vpn,0.965,off campus access to internal servers,1
+clean,how much is a colour page,printing,FALLBACK,out_of_scope,0.360,how much is a colour page,0
+clean,my print credit is empty,printing,printing,printing,0.995,my print credit is empty,1
+clean,I want to print my slides in the library,printing,printing,printing,0.858,i want to print my slides in the library,1
+clean,how can I read my student mail on android,email_setup,email_setup,email_setup,0.775,how can i read my student mail on android,1
+clean,what is the address of my university mailbox,email_setup,email_setup,email_setup,0.998,what is the address of my university mailbox,1
+clean,outlook keeps asking for my password,email_setup,password_reset,password_reset,0.480,outlook keeps asking for my password,0
+clean,can I put word and excel on my home pc,office365,office365,office365,0.591,can i put word and excel on my home pc,1
+clean,is office free for students,office365,office365,office365,0.995,is office free for students,1
+clean,office says the product is not activated,office365,office365,office365,0.876,office says the product is not activate,1
+clean,I need matlab for my course,software_licenses,software_licenses,software_licenses,0.870,i need matlab for my course,1
+clean,where do I get autocad,software_licenses,software_licenses,software_licenses,0.753,where do i get autocad,1
+clean,the software licence can't be activated,software_licenses,software_licenses,software_licenses,0.996,the software license can not be activate,1
+clean,how big is my onedrive,onedrive_storage,onedrive_storage,onedrive_storage,0.988,how big is my onedrive,1
+clean,will I lose my files when I graduate,onedrive_storage,onedrive_storage,onedrive_storage,0.843,will i lost my files when i graduate,1
+clean,where can I store my project files online,onedrive_storage,onedrive_storage,onedrive_storage,0.956,where can i store my product files online,1
+clean,my subject doesn't appear on moodle,moodle,moodle,moodle,0.997,my subject does not appear on moodle,1
+clean,I can't log into the e-learning site,moodle,moodle,moodle,0.962,i can not log into the e learning site,1
+clean,where do lecturers upload materials,moodle,moodle,moodle,0.876,where do lecturer upload materials,1
+clean,I'm new and I haven't got my login yet,account_activation,account_activation,account_activation,0.763,i am new and i have not got my login yet,1
+clean,the activation link in my email expired,account_activation,account_activation,account_activation,0.992,the activation link in my email expired,1
+clean,how do I find out my username,account_activation,account_activation,account_activation,0.682,how do i find out my username,1
+clean,everything I saved on the lab computer vanished,lab_computers,lab_computers,lab_computers,0.991,everything i saved on the lab computer vanished,1
+clean,the pc in room 204 does not turn on,lab_computers,lab_computers,lab_computers,0.942,the pc in room 204 does not turn on,1
+clean,can I use the computers in the classroom,lab_computers,lab_computers,lab_computers,1.000,can i use the computers in the classroom,1
+clean,I received an email asking me to verify my password,phishing,password_reset,password_reset,0.803,i received an email asking me to very my password,0
+clean,I think I opened a dodgy attachment,phishing,phishing,phishing,0.851,i think i open a dodgy attachment,1
+clean,how do I report a scam email,phishing,phishing,phishing,0.993,how do i report a scam email,1
+clean,is the network down right now,service_status,service_status,service_status,0.845,is the network down right now,1
+clean,is there maintenance on the servers this weekend,service_status,service_status,service_status,0.946,is there maintenance on the servers this weekends,1
+clean,nothing is loading is it an outage,service_status,service_status,service_status,0.961,nothing is loading is it an outage,1
+clean,what time does the IT helpdesk open,helpdesk_contact,helpdesk_contact,helpdesk_contact,0.950,what time does the it helpdesk open,1
+clean,I want to speak to a technician,helpdesk_contact,FALLBACK,out_of_scope,0.248,i want to speak to a technician,0
+clean,what is the helpdesk email,helpdesk_contact,helpdesk_contact,helpdesk_contact,0.996,what is the helpdesk email,1
+clean,hi bot,greeting,greeting,greeting,0.972,hi bot,1
+clean,thanks a lot,thanks,thanks,thanks,0.993,thanks a lot,1
+clean,ok I am leaving now see ya later,goodbye,goodbye,goodbye,0.844,ok i am learning now see ya later,1
+clean,what's the best pizza place in town,out_of_scope,FALLBACK,out_of_scope,0.554,what the best pizza place in down,1
+clean,how do I change my study programme,out_of_scope,FALLBACK,out_of_scope,0.335,how do i change my study program,1
+clean,when does the semester start,out_of_scope,FALLBACK,out_of_scope,0.530,when does the semester start,1
+noisy,I want to piick a different password for my uni aocount,password_reset,password_reset,password_reset,0.992,i want to piick a different password for my university account,1
+noisy,the password I use doesn't work anmore and I need to make a fresh one,password_reset,password_reset,password_reset,0.991,the password i use does not work anymore and i need to make a fresh one,1
+noisy,whhere is the self-service page for passwords,password_reset,password_reset,password_reset,0.984,where is the self service page for password,1
+noisy,it won't let me sign in because I tried too oftne,account_locked,account_locked,account_locked,0.377,it will not let me signin because i tries too often,1
+noisy,my login got frozen atfer several attempts,account_locked,account_locked,account_locked,0.900,my login got broken after several attempts,1
+noisy,how long does a lockout last,account_locked,account_locked,account_locked,0.801,how long does a lockout lost,1
+noisy,my pohne won't join the campus wreless,wifi_eduroam,wifi_eduroam,wifi_eduroam,0.996,my phone will not join the campus wireless,1
+noisy,what do I tyep as username for eduroam,wifi_eduroam,wifi_eduroam,wifi_eduroam,0.993,what do i tyep as username for eduroam,1
+noisy,how do visitors get onliine here,wifi_eduroam,wifi_eduroam,wifi_eduroam,0.450,how do visitors get online here,1
+noisy,the sign-in keeps asking me to approve a notification,mfa_setup,mfa_setup,mfa_setup,0.995,the signin keeps asking me to approve a notification,1
+noisy,how do I register the authenticator on my new mobile,mfa_setup,mfa_setup,mfa_setup,0.997,how do i register the authenticator on my new mobile,1
+noisy,I neid to turn on two-factor for my account,mfa_setup,mfa_setup,mfa_setup,0.554,i need to turn on two factor for my account,1
+noisy,I can't reaach the iatranet frmo my apartment,vpn,FALLBACK,printing,0.196,i can not reach the iatranet from my department,0
+noisy,what address do I put into forticliient,vpn,vpn,vpn,0.953,what address do i put into forticlient,1
+noisy,off campus access to internal serveers,vpn,vpn,vpn,0.965,off campus access to internal servers,1
+noisy,how much is a colour pgae,printing,FALLBACK,out_of_scope,0.360,how much is a colour page,0
+noisy,my pritn creedit is eupty,printing,printing,printing,0.998,my print credit is eupty,1
+noisy,I want to print my slides in the library,printing,printing,printing,0.858,i want to print my slides in the library,1
+noisy,how can I read my student mail on androod,email_setup,email_setup,email_setup,0.775,how can i read my student mail on android,1
+noisy,what is the addrss of my university mailbx,email_setup,email_setup,email_setup,0.998,what is the address of my university mailbox,1
+noisy,outloko keeps asking for my password,email_setup,password_reset,password_reset,0.480,outlook keeps asking for my password,0
+noisy,can I put werd and excel on my home pc,office365,office365,office365,0.591,can i put word and excel on my home pc,1
+noisy,is office free for studonts,office365,office365,office365,0.995,is office free for students,1
+noisy,office saays the product is not activated,office365,office365,office365,0.876,office says the product is not activate,1
+noisy,I need matlab for my cousre,software_licenses,software_licenses,software_licenses,0.870,i need matlab for my course,1
+noisy,where do I get autocad,software_licenses,software_licenses,software_licenses,0.753,where do i get autocad,1
+noisy,the software liicence can't be activated,software_licenses,software_licenses,software_licenses,0.996,the software license can not be activate,1
+noisy,how big is my onedrive,onedrive_storage,onedrive_storage,onedrive_storage,0.988,how big is my onedrive,1
+noisy,will I loes my files when I graduate,onedrive_storage,onedrive_storage,onedrive_storage,0.786,will i does my files when i graduate,1
+noisy,weere can I stoore my project files online,onedrive_storage,onedrive_storage,onedrive_storage,0.923,where can i stoore my product files online,1
+noisy,my subject doesn't appiar on moodle,moodle,moodle,moodle,0.998,my subject does not appiar on moodle,1
+noisy,I can't log into the e-learning sete,moodle,moodle,moodle,0.985,i can not log into the e learning see,1
+noisy,whre do lecturers upload materials,moodle,moodle,moodle,0.876,where do lecturer upload materials,1
+noisy,I'm new and I haven't got my logn yet,account_activation,account_activation,account_activation,0.763,i am new and i have not got my login yet,1
+noisy,the activation link in my email expired,account_activation,account_activation,account_activation,0.992,the activation link in my email expired,1
+noisy,how do I fid out my username,account_activation,account_activation,account_activation,0.795,how do i fid out my username,1
+noisy,everything I saved on the lab computer vanished,lab_computers,lab_computers,lab_computers,0.991,everything i saved on the lab computer vanished,1
+noisy,the pc in room 204 des not tunr on,lab_computers,lab_computers,lab_computers,0.951,the pc in room 204 des not tunr on,1
+noisy,can I use the computers in the classroom,lab_computers,lab_computers,lab_computers,1.000,can i use the computers in the classroom,1
+noisy,I received an email asing me to vreify my password,phishing,password_reset,password_reset,0.663,i received an email asking me to vreify my password,0
+noisy,I think I opened a dogdy attacchment,phishing,phishing,phishing,0.856,i think i open a dogdy attachment,1
+noisy,how do I repotr a scum email,phishing,phishing,phishing,0.993,how do i report a scam email,1
+noisy,is the network down right now,service_status,service_status,service_status,0.845,is the network down right now,1
+noisy,is tere maintenance on the servers this weekend,service_status,service_status,service_status,0.946,is there maintenance on the servers this weekends,1
+noisy,nouhing is loading is it an outage,service_status,service_status,service_status,0.960,nouhing is loading is it an outage,1
+noisy,wht time dooes the IT hulpdesk oien,helpdesk_contact,helpdesk_contact,helpdesk_contact,0.990,wht time does the it helpdesk open,1
+noisy,I want to speak to a technician,helpdesk_contact,FALLBACK,out_of_scope,0.248,i want to speak to a technician,0
+noisy,what is the helpdesk email,helpdesk_contact,helpdesk_contact,helpdesk_contact,0.996,what is the helpdesk email,1
+noisy,hi bot,greeting,greeting,greeting,0.972,hi bot,1
+noisy,thanks a lot,thanks,thanks,thanks,0.993,thanks a lot,1
+noisy,ok I am leaving now see ya later,goodbye,goodbye,goodbye,0.844,ok i am learning now see ya later,1
+noisy,what's the best pizza plaec in town,out_of_scope,FALLBACK,out_of_scope,0.688,what the best pizza plaec in down,1
+noisy,how do I coange my stuyd programme,out_of_scope,FALLBACK,out_of_scope,0.335,how do i change my study program,1
+noisy,whn does the semesteer seart,out_of_scope,FALLBACK,out_of_scope,0.483,whn does the semesteer start,1

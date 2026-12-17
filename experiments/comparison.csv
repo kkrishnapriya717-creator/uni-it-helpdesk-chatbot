@@ -1,0 +1,4 @@
+set,v1.1 submitted,v1.2 hard negatives
+benchmark (20),18/20,20/20
+held-out (54),49/54,49/54
+new check (10),6/10,8/10

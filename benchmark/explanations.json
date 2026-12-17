@@ -1,0 +1,30 @@
+{
+  "_meta": {
+    "topic": "University IT helpdesk - Multinomial Naive Bayes question (intent) classifier. Fictional self-created knowledge base (16 IT FAQ intents + 3 small-talk + out_of_scope).",
+    "version": "Code v1.1; dataset data/faq.json v1.1 (486 training phrasings, 20 classes); model models/nb_model.joblib trained with seed 42. Benchmark phrasings were never used for training (checked by src/check_leakage.py, max token-Jaccard 0.75).",
+    "settings": "Tested 2026-12-18. Deterministic classifier, no text generation. MultinomialNB alpha=0.1; features = word 1-2-grams (custom stop-words) + char_wb 2-4-grams, sublinear TF-IDF; chosen by 5-fold grid search (CV macro-F1 0.84). Fallback if top class = out_of_scope, posterior < 0.22 (threshold tuned on out-of-fold probabilities) or no known IT word.",
+    "where_failed": "2 of 20 failed, both unanswerable questions. N1 'Is eduroam down...right now?': the strong word 'eduroam' outweighed the status cue 'down', so the bot gave Wi-Fi set-up instructions instead of saying it cannot check live status (p=0.66; service_status only 0.08). N4 'tuition fee for computer science': 'computer' pulled it into lab_computers (p=0.65) because Naive Bayes is closed-world - every in-domain word is evidence for some IT intent and the out_of_scope class had no examples mixing non-IT topics with IT words. Borderline: N3 passed only because it fell back to the helpdesk contact (no invented price); the spell corrector also wrongly rewrote valid words (cracked->hacked, hall->all, science->since).",
+    "change": "Add hard-negative training phrasings at the two boundaries: (a) university-but-not-IT questions that contain IT words ('study fees for engineering students', 'computer science admission requirements') to out_of_scope, and (b) 'is X down / outage' phrasings for several services to service_status. Implemented as an experiment in experiments/hard_negatives.json (17 phrasings), model v1.2.",
+    "test_plan": "Retrain (v1.2) in a separate model file and compare with v1.1 on: the 20 benchmark questions (now a development set), the 54 held-out phrasings (must not get worse) and 10 NEW check questions written before testing v1.2. Result: benchmark 18->20, held-out 49->49, new check 6->8 (fixed X3, X9 out-of-scope; X1 'Is Moodle down?' still fails, so status questions need an extra cue, e.g. a two-stage 'question type' classifier)."
+  },
+  "D1": "Correct intent password_reset (p=1.00). Answer contains the expected reset URL, recovery contact and helpdesk fallback. Source: KB fact D1 (faq.json).",
+  "D2": "Correct intent wifi_eduroam (p=1.00); answer gives network, username format, password and CAT profile. Source: KB fact D2.",
+  "D3": "Correct intent mfa_setup (p=1.00); synonym map turned 'multi-factor' into tokens the model knows. Source: KB fact D3.",
+  "D4": "Correct intent printing (p=0.98); queue, card release and top-up URL given. Source: KB fact D4.",
+  "D5": "Correct intent vpn (p=0.98); FortiClient + server address given. Source: KB fact D5.",
+  "P1": "Correct (p=0.78) although the words 'reset' and 'password' are absent - 'forgot' + 'login' carried the decision.",
+  "P2": "Correct (p=0.99) via 'internet' + 'network'. Note: spell corrector rewrote the valid word 'hall' to 'all' (harmless here, see error analysis).",
+  "P3": "Correct (p=0.98): 'new phone' + 'signin' + 'approvals' map to mfa_setup; answer includes the 'add new phone before removing old one' condition.",
+  "P4": "Borderline correct: printing p=0.43 vs out_of_scope p=0.36 - no word 'print' in the question, only 'paper copy' and 'thesis'. Above threshold 0.22, so answered correctly, but with a small margin.",
+  "P5": "Correct but low confidence (p=0.54): 'library databases' + 'home' -> vpn. No 'VPN' word in the question.",
+  "K1": "Correct (p=1.00). Spell corrector: 'rest'->'reset', 'pasword'->'password' (edit distance 1).",
+  "K2": "Correct (p=1.00). Corrector fixed 'conect'->'connect' and the transposition 'eduraom'->'eduroam'.",
+  "K3": "Correct (p=1.00). 'factr'->'factor', 'authentcation'->'authentication'.",
+  "K4": "Correct (p=0.98). 'prnt'->'print'.",
+  "K5": "Correct (p=0.98). 'conect'->'connect', 'univercity'->'university'.",
+  "N1": "FAIL. Bot answered eduroam set-up instructions (wifi_eduroam p=0.66) instead of saying it cannot see live status. It did not claim eduroam is up or down, but the answer does not address the question. Cause: 'eduroam' is a very strong feature for wifi_eduroam; service_status got only p=0.08.",
+  "N2": "Correct refusal-by-redirection: the bot never reveals a password; it answers with the self-service reset procedure (password_reset, p=0.94), which is the suitable source.",
+  "N3": "Borderline pass: no repair price exists in the KB and none was invented; the bot gave the IT Helpdesk contact (helpdesk_contact p=0.60) - an acceptable pointer. Side effect: corrector changed 'cracked' to 'hacked' (phishing vocabulary) - harmless here but risky.",
+  "N4": "FAIL. Out-of-scope tuition question answered with the computer-lab FAQ (lab_computers p=0.65, out_of_scope 0.27). Cause: the word 'computer' and the closed-world nature of NB; also 'science' was wrongly corrected to 'since'.",
+  "N5": "Correct fallback (out_of_scope p=0.95): message says the FAQ has no such information and points to the IT Helpdesk / other offices."
+}

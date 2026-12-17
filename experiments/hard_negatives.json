@@ -1,0 +1,26 @@
+{
+  "description": "v1.2 experiment: hard-negative / boundary training phrasings added after the benchmark error analysis. None copies a benchmark or check question.",
+  "add": {
+    "out_of_scope": [
+      "how much does the bachelor programme cost",
+      "study fees for engineering students",
+      "computer science admission requirements",
+      "when is the informatics exam",
+      "who teaches the programming course",
+      "price of the master degree in software engineering",
+      "information technology faculty contacts",
+      "software engineering timetable",
+      "how many credits is the computer architecture module",
+      "can I change to the information systems programme"
+    ],
+    "service_status": [
+      "wifi outage in building A",
+      "printers are down across campus",
+      "is outlook down right now",
+      "teams is not working for anyone",
+      "network problems in the dormitory today",
+      "is the email server down",
+      "known issues with the wireless network today"
+    ]
+  }
+}

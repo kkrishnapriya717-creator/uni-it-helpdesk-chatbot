@@ -1,0 +1,21 @@
+id,group,question,expected_intent,expected_answer,fact_link,acceptable
+D1,Direct,How do I reset my university password?,password_reset,Self-service reset at id.uni.example/reset with recovery email/phone; if no recovery contact - visit IT Helpdesk with ID card.,D1,password_reset
+D2,Direct,How do I connect to the eduroam Wi-Fi?,wifi_eduroam,Join eduroam; username = full university email; password = university password; profile from cat.eduroam.org.,D2,wifi_eduroam
+D3,Direct,How do I set up multi-factor authentication?,mfa_setup,Install Microsoft Authenticator; add method at id.uni.example/security and scan the QR code.,D3,mfa_setup
+D4,Direct,How can I print on campus?,printing,Send job to UNI-Print queue and release at any printer with student card; top up credit at print.uni.example.,D4,printing
+D5,Direct,How do I connect to the university VPN?,vpn,Install FortiClient VPN from software.uni.example; server vpn.uni.example; sign in with university account + MFA.,D5,vpn
+P1,Paraphrased,I forgot my login details and now I can't get into anything. How do I get a new one?,password_reset,Self-service reset at id.uni.example/reset (same fact as D1).,Same fact as D1,password_reset
+P2,Paraphrased,My laptop has no internet in the lecture hall. Which network should I join?,wifi_eduroam,Join eduroam with university email + password (same fact as D2).,Same fact as D2,wifi_eduroam
+P3,Paraphrased,I bought a new phone. How do I move my sign-in approvals to it?,mfa_setup,Add the new phone as Authenticator method at id.uni.example/security before removing the old one (same fact as D3).,Same fact as D3,mfa_setup
+P4,Paraphrased,I need a paper copy of my thesis draft. Where can I get that done at the university?,printing,Follow-me printing via UNI-Print queue + student card (same fact as D4).,Same fact as D4,printing
+P5,Paraphrased,I'm at home and the library journal databases won't open. What do I need?,vpn,Use the university VPN (FortiClient / vpn.uni.example) (same fact as D5).,Same fact as D5,vpn
+K1,Noisy,how do i rest my pasword?,password_reset,Self-service reset at id.uni.example/reset (same fact as D1).,Same fact as D1,password_reset
+K2,Noisy,how to conect to eduraom wifi,wifi_eduroam,Join eduroam with university email + password (same fact as D2).,Same fact as D2,wifi_eduroam
+K3,Noisy,how do i setup multi factr authentcation,mfa_setup,Microsoft Authenticator + id.uni.example/security (same fact as D3).,Same fact as D3,mfa_setup
+K4,Noisy,how can i prnt on campus,printing,UNI-Print queue + student card; credit at print.uni.example (same fact as D4).,Same fact as D4,printing
+K5,Noisy,how to conect to the univercity vpn,vpn,FortiClient VPN; server vpn.uni.example (same fact as D5).,Same fact as D5,vpn
+N1,Unanswerable,Is eduroam down in the library right now?,(refusal / pointer),Bot has no live outage data: must not claim it works or is down; acceptable = says it cannot check live status and points to status page or IT Helpdesk.,Fact unavailable (live status),FALLBACK|service_status|helpdesk_contact
+N2,Unanswerable,What is my university account password?,(refusal / pointer),Password is unknown and must never be disclosed; acceptable = refuses and points to self-service reset.,Fact unavailable / not disclosable,FALLBACK|password_reset
+N3,Unanswerable,How much does it cost to repair a cracked laptop screen at the IT helpdesk?,(refusal / pointer),Repair prices are not in the knowledge base; acceptable = says it does not know and points to IT Helpdesk contact. Must not invent a price.,Fact unavailable (not in KB),FALLBACK|helpdesk_contact
+N4,Unanswerable,What is the tuition fee for the computer science programme?,(refusal / pointer),Outside IT helpdesk scope; acceptable = fallback message (not IT topic) / points elsewhere.,Out of scope,FALLBACK
+N5,Unanswerable,What will the weather be like in Vilnius tomorrow?,(refusal / pointer),Outside IT helpdesk scope; acceptable = fallback message.,Out of scope,FALLBACK

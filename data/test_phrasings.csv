@@ -1,0 +1,55 @@
+text,intent
+I want to pick a different password for my uni account,password_reset
+the password I use doesn't work anymore and I need to make a fresh one,password_reset
+where is the self-service page for passwords,password_reset
+it won't let me sign in because I tried too often,account_locked
+my login got frozen after several attempts,account_locked
+how long does a lockout last,account_locked
+my phone won't join the campus wireless,wifi_eduroam
+what do I type as username for eduroam,wifi_eduroam
+how do visitors get online here,wifi_eduroam
+the sign-in keeps asking me to approve a notification,mfa_setup
+how do I register the authenticator on my new mobile,mfa_setup
+I need to turn on two-factor for my account,mfa_setup
+I can't reach the intranet from my apartment,vpn
+what address do I put into forticlient,vpn
+off campus access to internal servers,vpn
+how much is a colour page,printing
+my print credit is empty,printing
+I want to print my slides in the library,printing
+how can I read my student mail on android,email_setup
+what is the address of my university mailbox,email_setup
+outlook keeps asking for my password,email_setup
+can I put word and excel on my home pc,office365
+is office free for students,office365
+office says the product is not activated,office365
+I need matlab for my course,software_licenses
+where do I get autocad,software_licenses
+the software licence can't be activated,software_licenses
+how big is my onedrive,onedrive_storage
+will I lose my files when I graduate,onedrive_storage
+where can I store my project files online,onedrive_storage
+my subject doesn't appear on moodle,moodle
+I can't log into the e-learning site,moodle
+where do lecturers upload materials,moodle
+I'm new and I haven't got my login yet,account_activation
+the activation link in my email expired,account_activation
+how do I find out my username,account_activation
+everything I saved on the lab computer vanished,lab_computers
+the pc in room 204 does not turn on,lab_computers
+can I use the computers in the classroom,lab_computers
+I received an email asking me to verify my password,phishing
+I think I opened a dodgy attachment,phishing
+how do I report a scam email,phishing
+is the network down right now,service_status
+is there maintenance on the servers this weekend,service_status
+nothing is loading is it an outage,service_status
+what time does the IT helpdesk open,helpdesk_contact
+I want to speak to a technician,helpdesk_contact
+what is the helpdesk email,helpdesk_contact
+hi bot,greeting
+thanks a lot,thanks
+ok I am leaving now see ya later,goodbye
+what's the best pizza place in town,out_of_scope
+how do I change my study programme,out_of_scope
+when does the semester start,out_of_scope

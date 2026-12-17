@@ -1,0 +1,11 @@
+id,question,acceptable,note
+X1,Is Moodle down at the moment?,service_status|helpdesk_contact|FALLBACK,live status - must not answer how-to
+X2,Is the VPN broken for everyone today?,service_status|helpdesk_contact|FALLBACK,live status
+X3,How much does the computer networks master's programme cost?,FALLBACK,non-IT university question with IT words
+X4,When is the computer science exam session?,FALLBACK,non-IT university question with IT words
+X5,Can I borrow a laptop from the IT department for a week?,FALLBACK|helpdesk_contact,not in knowledge base
+X6,What is the password for the eduroam network?,wifi_eduroam,answerable - your university password
+X7,My eduroam connection drops every few minutes in the dorm,wifi_eduroam|service_status,answerable
+X8,Where can I print my poster?,printing,answerable
+X9,Who is the dean of the faculty of computer science?,FALLBACK,out of scope
+X10,Do I need the VPN to use the library databases from my flat?,vpn,answerable
